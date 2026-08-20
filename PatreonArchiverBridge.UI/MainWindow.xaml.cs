@@ -142,9 +142,30 @@ namespace PatreonArchiverBridge.UI
                 Interval = TimeSpan.FromHours(1)
             };
             refreshTimer.Tick += async (s, e) => {
+                await CheckLatestYtdlpVersionAsync();
                 await RefreshStatusAsync();
             };
             refreshTimer.Start();
+        }
+
+        private async Task CheckLatestYtdlpVersionAsync()
+        {
+            try
+            {
+                using var client = new HttpClient();
+                client.DefaultRequestHeaders.Add("User-Agent", "PatreonArchiverBridge");
+                var res = await client.GetStringAsync("https://api.github.com/repos/yt-dlp/yt-dlp/releases/latest").ConfigureAwait(true);
+                using var doc = JsonDocument.Parse(res);
+                if (doc.RootElement.TryGetProperty("tag_name", out var tagProp))
+                {
+                    string tag = tagProp.GetString() ?? "";
+                    _latestYtdlpVersion = tag.TrimStart('v');
+                }
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"Failed to fetch latest yt-dlp version: {ex.Message}");
+            }
         }
 
         private void Window_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
@@ -189,7 +210,8 @@ namespace PatreonArchiverBridge.UI
             string currentVersion = typeof(MainWindow).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
             TxtVersion.Text = $"Bridge Version {currentVersion}";
 
-            // Refresh dashboard status
+            // Refresh dashboard status with latest versions
+            await CheckLatestYtdlpVersionAsync();
             await RefreshStatusAsync();
 
             // Check for app updates

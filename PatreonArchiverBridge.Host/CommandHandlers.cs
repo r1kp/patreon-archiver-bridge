@@ -83,11 +83,15 @@ namespace PatreonArchiverBridge.Host
                 }
             }
 
+            string? denoPath = Core.BridgeCore.FindDeno();
+            bool denoFound = !string.IsNullOrEmpty(denoPath);
+
             Program.SendMessage(new
             {
                 type = "pong",
                 ytdlpFound = ytdlpFound,
-                version = version
+                version = version,
+                denoFound = denoFound
             });
         }
 
@@ -1952,8 +1956,18 @@ namespace PatreonArchiverBridge.Host
                 process.StartInfo.UseShellExecute = false;
                 process.StartInfo.RedirectStandardInput = true;
                 process.StartInfo.RedirectStandardOutput = true;
-                process.StartInfo.RedirectStandardError = true;
                 process.StartInfo.CreateNoWindow = true;
+
+                string? deno = Core.BridgeCore.FindDeno();
+                if (!string.IsNullOrEmpty(deno))
+                {
+                    string denoDir = Path.GetDirectoryName(deno)!;
+                    string currentPath = Environment.GetEnvironmentVariable("PATH") ?? "";
+                    if (!currentPath.Contains(denoDir, StringComparison.OrdinalIgnoreCase))
+                    {
+                        process.StartInfo.EnvironmentVariables["PATH"] = $"{denoDir};{currentPath}";
+                    }
+                }
 
                 var stderrLines = new List<string>();
 

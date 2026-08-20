@@ -107,6 +107,35 @@ namespace PatreonArchiverBridge.Core
             return null;
         }
 
+        public static string? FindDeno()
+        {
+            string bundled = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "System", "deno.exe");
+            if (File.Exists(bundled)) return bundled;
+
+            string rootBundled = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "deno.exe");
+            if (File.Exists(rootBundled)) return rootBundled;
+
+            string userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string denoDefault = Path.Combine(userProfile, ".deno", "bin", "deno.exe");
+            if (File.Exists(denoDefault)) return denoDefault;
+
+            string? pathVar = Environment.GetEnvironmentVariable("PATH");
+            if (!string.IsNullOrEmpty(pathVar))
+            {
+                foreach (string dir in pathVar.Split(';', StringSplitOptions.RemoveEmptyEntries))
+                {
+                    try
+                    {
+                        string fullPath = Path.Combine(dir.Trim(), "deno.exe");
+                        if (File.Exists(fullPath)) return fullPath;
+                    }
+                    catch { }
+                }
+            }
+
+            return null;
+        }
+
         public static string GetDownloadsFolder()
         {
             try
