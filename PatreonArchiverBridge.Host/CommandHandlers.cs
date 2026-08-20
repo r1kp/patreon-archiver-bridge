@@ -1956,6 +1956,7 @@ namespace PatreonArchiverBridge.Host
                 process.StartInfo.UseShellExecute = false;
                 process.StartInfo.RedirectStandardInput = true;
                 process.StartInfo.RedirectStandardOutput = true;
+                process.StartInfo.RedirectStandardError = true;
                 process.StartInfo.CreateNoWindow = true;
 
                 string? deno = Core.BridgeCore.FindDeno();
