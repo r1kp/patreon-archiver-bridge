@@ -857,7 +857,6 @@ Noncommercial License 1.0.0 linked above.";
                     path = hostPath.Replace("\\", "/"),
                     type = "stdio",
                     allowed_origins = new[] { 
-                        "chrome-extension://pjbbdkkgldalamlfbdahhhjpppiepbjg/",
                         "chrome-extension://gmekgeopoddlebknbmhfbglpombkbfcb/"
                     }
                 };
