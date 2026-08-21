@@ -23,14 +23,14 @@ namespace PatreonArchiverBridge.UI
     public partial class MainWindow : Window
     {
         private const string HostName = "com.patreonarchiver.ytdlp";
-        private const string ExtensionId = "pjbbdkkgldalamlfbdahhhjpppiepbjg";
+        private const string ExtensionId = "gmekgeopoddlebknbmhfbglpombkbfcb";
         private static readonly string SettingsKey = @"Software\PatreonArchiverBridge";
 
         // Social and Support URLs
         private const string TelegramUrl = "https://t.me/r1kpz";
         private const string CoffeeUrl = "https://buymeacoffee.com/r1kp";
         private const string GitHubUrl = "https://github.com/r1kp/patreon-archiver-bridge";
-        private const string ChromeStoreUrl = "https://chromewebstore.google.com/detail/pjbbdkkgldalamlfbdahhhjpppiepbjg/reviews"; // REPLACE WITH ACTUAL URL LATER
+        private const string ChromeStoreUrl = "https://chromewebstore.google.com/detail/gmekgeopoddlebknbmhfbglpombkbfcb/reviews";
 
         private bool _isDarkTheme;
         private string? _latestYtdlpVersion; // null until "Check for updates" has run once, matching original latest_ytdlp_cache

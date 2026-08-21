@@ -856,7 +856,10 @@ Noncommercial License 1.0.0 linked above.";
                     description = "Patreon Archive Manager bridge",
                     path = hostPath.Replace("\\", "/"),
                     type = "stdio",
-                    allowed_origins = new[] { "chrome-extension://pjbbdkkgldalamlfbdahhhjpppiepbjg/" }
+                    allowed_origins = new[] { 
+                        "chrome-extension://pjbbdkkgldalamlfbdahhhjpppiepbjg/",
+                        "chrome-extension://gmekgeopoddlebknbmhfbglpombkbfcb/"
+                    }
                 };
 
                 string json = System.Text.Json.JsonSerializer.Serialize(manifestData, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });

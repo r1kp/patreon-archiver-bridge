@@ -4,6 +4,7 @@
   "path": "PatreonArchiverBridge.Host.exe",
   "type": "stdio",
   "allowed_origins": [
-    "chrome-extension://pjbbdkkgldalamlfbdahhhjpppiepbjg/"
+    "chrome-extension://pjbbdkkgldalamlfbdahhhjpppiepbjg/",
+    "chrome-extension://gmekgeopoddlebknbmhfbglpombkbfcb/"
   ]
 }
